@@ -10,6 +10,7 @@ import java.util.List;
 
 import requests.RequestHandler;
 import requests.RequestParser;
+import responses.ResponseParser;
 
 public class Server {
     int port = 6379;
@@ -33,8 +34,7 @@ public class Server {
                 List<String> command = RequestParser.parse(in);
                 String response = RequestHandler.handleRequest(command);
                 OutputStream out = clientSocket.getOutputStream();
-                out.write(response.getBytes(StandardCharsets.UTF_8));
-                out.flush();
+                ResponseParser.parse(out,response);
 
             } catch (IOException e){
                 System.out.println("IOException: " + e.getMessage());
