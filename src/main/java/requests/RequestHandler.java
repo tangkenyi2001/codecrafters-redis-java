@@ -15,7 +15,7 @@ public class RequestHandler {
                     break;
             }
         }
-
+        System.out.println(responses.toString());
         return responses.toString();
     }
 }
