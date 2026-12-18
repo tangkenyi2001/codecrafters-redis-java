@@ -29,6 +29,7 @@ public class Server {
                 // get the input, pass to req handler
                 InputStream in = clientSocket.getInputStream();
                 List<String> command = RequestParser.parse(in);
+                System.out.print(command);
                 String response = RequestHandler.handleRequest(command);
                 OutputStream out = clientSocket.getOutputStream();
                 ResponseParser.parse(out,response);
