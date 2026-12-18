@@ -1,19 +1,21 @@
 package requests;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RequestHandler {
     //Should take in requests
     //Return responses
     public static String handleRequest(List<String> commands){
-        String firstCommand=commands.get(0);
-        List<String> instructions = commands.subList(1,commands.size());
-        String response = null;
-        switch (firstCommand){
-            case "PING" :
-                response = "PONG";
-                break;
+        StringBuilder responses=new StringBuilder();
+        for (String command : commands){
+            switch (command){
+                case "PING" :
+                    responses.append("+PONG\r\n");
+                    break;
+            }
         }
-        return response;
+
+        return responses.toString();
     }
 }

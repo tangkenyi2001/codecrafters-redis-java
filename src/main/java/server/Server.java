@@ -25,9 +25,6 @@ public class Server {
     }
     public void start() {
         while (true) {
-            //this is an infinite loop
-            //takes in reqs
-            //returns responses
             try(Socket clientSocket = serverSocket.accept()){
                 // get the input, pass to req handler
                 InputStream in = clientSocket.getInputStream();
