@@ -25,11 +25,20 @@ public class Server {
     }
     public void start() {
         while (true) {
-            try(Socket clientSocket = serverSocket.accept()){
+            try{
+                Socket clientSocket = serverSocket.accept();
+                new Thread(()->handleClient(clientSocket)).start();
+            } catch (IOException e){
+                System.out.println("IOException: " + e.getMessage());
+            }
+        }
+    }
+    private void handleClient(Socket clientSocket){
+        while (true) {
+            try{
                 // get the input, pass to req handler
                 InputStream in = clientSocket.getInputStream();
                 List<String> command = RequestParser.parse(in);
-                System.out.print(command);
                 String response = RequestHandler.handleRequest(command);
                 OutputStream out = clientSocket.getOutputStream();
                 ResponseParser.parse(out,response);
@@ -38,7 +47,6 @@ public class Server {
                 System.out.println("IOException: " + e.getMessage());
             }
         }
-
     }
 }
 
