@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 public class ResponseParser {
     public static void parse(OutputStream out,String response){
         try {
-            String formattedString= "+" + response;
+            String formattedString= "+" + response + "\\r\\n";
             out.write(formattedString.getBytes(StandardCharsets.UTF_8));
             out.flush();
         }catch (IOException e){
