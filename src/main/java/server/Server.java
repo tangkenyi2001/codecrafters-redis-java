@@ -12,7 +12,7 @@ import responses.ResponseHandler;
 import responses.ResponseParser;
 
 public class Server {
-    int port = 6379;
+    int port = 6378;
     private ServerSocket serverSocket;
     public Server(){
         try{
