@@ -20,7 +20,8 @@ public class Cache {
                 long expiresAt = timestamp.get(key);
                 if (expiresAt != 0 && System.currentTimeMillis() >= expiresAt){
                     timestamp.remove(key);
-                    return "-1";
+                    hashmap.remove(key);
+                    return null;
                 }
             }
             return hashmap.get(key);
@@ -33,6 +34,7 @@ public class Cache {
     public String set(String key, String value){
         try{
             hashmap.put(key,value);
+            timestamp.remove(key);
             return ("OK");
         } catch (Exception e) {
             throw new RuntimeException(e);

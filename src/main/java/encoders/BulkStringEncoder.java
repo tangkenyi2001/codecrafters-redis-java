@@ -7,6 +7,9 @@ public class BulkStringEncoder implements RESPEncoder{
         if (response==null||response.isEmpty()){
             return null;
         }
+        if (response.get(0) == null) {
+            return "$-1\r\n"; // RESP null bulk string: key missing or expired
+        }
         StringBuilder parsedString = new StringBuilder();
         //add the total number of characters
         parsedString.append('$');
