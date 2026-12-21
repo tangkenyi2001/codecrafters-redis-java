@@ -1,19 +1,18 @@
 package server;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import requests.RequestHandler;
-import requests.RequestParser;
+import commands.CommandHandler;
+import parsers.RESPParser;
+import responses.ResponseHandler;
 import responses.ResponseParser;
 
 public class Server {
-    int port = 6379;
+    int port = 6378;
     private ServerSocket serverSocket;
     public Server(){
         try{
@@ -38,10 +37,13 @@ public class Server {
             try{
                 // get the input, pass to req handler
                 InputStream in = clientSocket.getInputStream();
-                List<String> command = RequestParser.parse(in);
-                String response = RequestHandler.handleRequest(command);
+                List<String> command = RESPParser.parse(in);
+                System.out.println(command);
+                if (command == null) break;
+                List<String> response = CommandHandler.handleCommand(command);
                 OutputStream out = clientSocket.getOutputStream();
-                ResponseParser.parse(out,response);
+                String parsedResponse=ResponseParser.parse(response);
+                ResponseHandler.handleResponse(out,parsedResponse);
 
             } catch (IOException e){
                 System.out.println("IOException: " + e.getMessage());

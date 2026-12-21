@@ -1,16 +1,25 @@
 package responses;
 
+import encoders.ArrayEncoder;
+import encoders.BulkStringEncoder;
+import encoders.RESPEncoder;
+import encoders.SimpleEncoder;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 
 public class ResponseParser {
-    public static void parse(OutputStream out,String response){
-        try {
-            out.write(response.getBytes(StandardCharsets.UTF_8));
-            out.flush();
-        }catch (IOException e){
-            System.out.println("IOException: " + e.getMessage());
-        }
+    private static final Map<String, RESPEncoder> encoder =Map.of(
+            "ARRAY", new ArrayEncoder(),
+            "BULK STRING", new BulkStringEncoder(),
+            "SIMPLE", new SimpleEncoder()
+            );
+    public static String parse(List<String> response){
+        String returnType= response.get(0);
+        List<String> content = response.subList(1,response.size());
+        return encoder.get(returnType).encode(content);
     }
 }
